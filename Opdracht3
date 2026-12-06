@@ -1,0 +1,78 @@
+#importeer alle bibliotheken
+import tkinter as tk
+from tkinter import messagebox
+
+#command definieren
+def opslaan():
+    naam = ingave_naam
+    achternaam = ingave_achternaam
+    studentennummer = ingave_nummer
+
+    if naam.get() == "" or achternaam.get() == "" or studentennummer.get() == "":
+        messagebox.showerror("Fout", "Vul alle velden in")
+        return
+
+    antwoord = messagebox.askyesno(
+        "Bevestiging",
+        "Zijn alle gegevens juist ingevuld?"
+    )
+
+    if antwoord:
+        with open("C:\\Users\AdamElBoudihi\PycharmProjects\PythonProject\\6BI_Examen\leerlingenfiche.txt", "a") as file:
+            file.write(naam.get())
+            file.write(achternaam.get())
+            file.write(studentennummer.get())
+
+        messagebox.showinfo(
+            "Succesvol",
+            "Gegevens werden succesvol verstuurd"
+        )
+
+        naam.delete(0, tk.END)
+        achternaam.delete(0, tk.END)
+        studentennummer.delete(0, tk.END)
+
+
+# GUI aanmaken
+root = tk.Tk()
+root.title("Leerlingengegevens")
+root.geometry("400x300")
+
+
+# Alle labels en entryvelden aanmaken
+tk.Label(root, text="Voornaam").grid(row=0, column=0)
+
+ingave_naam = tk.Entry(root)
+ingave_naam.grid(row=0, column=1, padx=5, pady=10)
+
+tk.Label(root, text="Achternaam").grid(row=1, column=0)
+
+ingave_achternaam = tk.Entry(root)
+ingave_achternaam.grid(row=1, column=1, padx=5, pady=10)
+
+tk.Label(root, text="Studentennummer").grid(row=2, column=0)
+
+ingave_nummer = tk.Entry(root)
+ingave_nummer.grid(row=2, column=1, padx=5, pady=10)
+
+tk.Label(root, text="Geslacht").grid(row=3, column=0)
+
+tk.Radiobutton(
+    root,
+    text="M",
+    value="M"
+).grid(row=3, column=1, padx=10)
+
+tk.Radiobutton(
+    root,
+    text="V",
+    value="V"
+).grid(row=3, column=2, padx=10)
+
+tk.Button(
+    root,
+    text="Opslaan",
+    command=opslaan
+).grid(row=4, column=0, padx=5, pady=10)
+
+root.mainloop()
